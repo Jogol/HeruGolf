@@ -1,0 +1,13 @@
+# Maven
+target/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Logs
+log4j/log.out
+
+# Generated puzzles
+generations/

@@ -11,8 +11,8 @@ public class HeruGolfGenerator {
     int width;
     int height;
     float waterRatio = 0.2f;
-    float fillRatio = 0.8f;
-    float basePropagation = 0.9f;
+    float fillRatio = 0.5f;
+    float basePropagation = 1f; //Default 0.9f
     int maxAttempts = 50;
     int[][] boardState;
     int[][] ballNumbers;
@@ -20,7 +20,6 @@ public class HeruGolfGenerator {
 //    double mean = 2.7;
 //    double variance = 1;
     Random rand;
-    boolean goodPuzzle = false;
 
     HeruGolfGenerator(int width, int height) {
         this.width = width;
@@ -267,8 +266,8 @@ public class HeruGolfGenerator {
         double mean = Math.max((double) width, height)/2;
         double variance = mean/6;
         while (intResult < min || intResult > max) {
-            double result = getGaussian(Math.max((double) width, height)/2, variance);
-            intResult = (int) result - 1;
+            double result = getGaussian(mean, variance);
+            intResult = (int) result + 1;
         }
         return intResult;
     }

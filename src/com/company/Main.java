@@ -1,6 +1,7 @@
 package com.company;
 
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -13,19 +14,21 @@ import static com.company.HeruGolfUtil.printSavableBoardToFile;
 public class Main {
 
     static DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
-    static Logger log = Logger.getLogger("com.company.Main");
+    static Logger log = LogManager.getLogger(Main.class);
     public static void main(String[] args) {
 
         final long startTime = System.nanoTime();
-        int lapMinutes = 60;
+        int lapMinutes = 1;
         int keepSize = 50;
-        int minimumScore = 1000;
+        int minimumScore = 0;
+        int width = 8;
+        int height = 8;
 
         if (args.length == 2) {
             lapMinutes = Integer.parseInt(args[0]);
             keepSize = Integer.parseInt(args[1]);
         }
-        int attempts = 600000 * lapMinutes; //600000 ~ 1 min
+        int attempts = 6000000 * lapMinutes * 30; //600000 ~ 1 min
         int solvedPuzzles = 0;
         int lap = 0;
 
@@ -42,7 +45,7 @@ public class Main {
 
             List<Puzzle> puzzleToplist = new ArrayList<>();
             for (int i = 0; i < attempts; i++) {
-                HeruGolfGenerator golfGenerator = new HeruGolfGenerator(10, 10);
+                HeruGolfGenerator golfGenerator = new HeruGolfGenerator(width, height);
                 HeruGolfSolver golfSolver = new HeruGolfSolver(getBoardStateCopy(golfGenerator.getBoardState()), getBoardStateCopy(golfGenerator.getBallNumbers()));
                 if (golfSolver.getSolved()) {
                     solvedPuzzles++;
@@ -90,7 +93,7 @@ public class Main {
             String timeStamp = LocalDateTime.now().format(formatter);
             for (int i = 0; i < puzzleToplist.size(); i++) {
                 Puzzle puzzle = puzzleToplist.get(i);
-                String puzzleName = "B" + puzzle.getScore() + "_" + (i+1) + "_" + timeStamp;
+                String puzzleName = width + "x" + height + "_" + puzzle.getScore() + "_" + (i+1) + "_" + timeStamp;
                 printSavableBoardToFile(puzzleName, puzzle.getBoardState(), puzzle.getBallState());
                 //log.info(puzzleName + " " + puzzle.getScore());
             }
@@ -113,6 +116,7 @@ public class Main {
                     TimeUnit.NANOSECONDS.toMinutes(nanos) - TimeUnit.HOURS.toMinutes(TimeUnit.NANOSECONDS.toHours(nanos)),
                     TimeUnit.NANOSECONDS.toSeconds(nanos) - TimeUnit.MINUTES.toSeconds(TimeUnit.NANOSECONDS.toMinutes(nanos)));
             log.info("Total time: " + output);
+            break;
         }
     }
 

@@ -53,6 +53,15 @@ public class HeruGolfSolver {
                 //guessProgress(); //TODO Currently not allowing puzzles that require guesses
                 return;
             }
+
+//                if (findProgressFromHole()) { //TODO Add difficulty scoring
+//                //Found progress
+//                //System.out.println("Hole progress");
+//                //gotHoleProgress = true;
+//            } else {
+//                //guessProgress(); //TODO Currently not allowing puzzles that require guesses
+//                return;
+//            }
         }
 
         solved = true;
